@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/white"
+    tools:context=".ui.component.main.account.ProfileActivity">
+
+    <RelativeLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height60"
+        android:gravity="center_vertical"
+        android:background="@color/white"
+        android:orientation="horizontal"
+        android:padding="@dimen/margin5"
+        android:elevation="@dimen/elevation10"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/backLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_centerVertical="true"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="@dimen/imageWidth24"
+                android:layout_height="@dimen/imageHeight24"
+                android:src="@drawable/ic_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin5"
+                android:fontFamily="@font/roboto_bold"
+                android:text="Back"
+                android:textSize="@dimen/headingTextSize"
+                android:textColor="@color/colorPrimaryDark" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/profile"
+            android:layout_centerInParent="true"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="@dimen/mainHeadingTextSize"
+            android:fontFamily="@font/roboto_bold"
+            android:gravity="center"
+            android:layout_marginStart="@dimen/margin8" />
+
+        <!-- 🖉 Edit icon -->
+        <ImageView
+            android:visibility="gone"
+            android:layout_width="@dimen/imageWidth24"
+            android:layout_height="@dimen/imageHeight24"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_edit"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/colorPrimaryDark" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:id="@+id/mainLayout"
+        android:layout_width="match_parent"
+        android:layout_height="0sp"
+        android:fillViewport="true"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin10"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/bannerImage"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height120"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_banner"/>
+
+            <LinearLayout
+                android:id="@+id/repLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginLeft="@dimen/margin10"
+                android:layout_marginRight="@dimen/margin10"
+                android:layout_marginTop="@dimen/margin20"
+                android:gravity="center_vertical">
+
+                <FrameLayout
+                    android:layout_width="100sp"
+                    android:layout_height="100sp">
+
+
+                    <ImageView
+                        android:id="@+id/profile_image"
+                        android:layout_width="100sp"
+                        android:layout_height="100sp"
+                        android:src="@drawable/bg_circle_primary"/>
+
+                    <TextView
+                        android:id="@+id/tvInitial"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="R S"
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/roboto_bold"
+                        android:textSize="20sp"
+                        android:gravity="center"
+                        android:layout_gravity="center">
+
+                    </TextView>
+
+                </FrameLayout>
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="0sp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="@dimen/margin20"
+                    android:text="Rony Singh"
+                    android:textSize="@dimen/headingTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/companyNameLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginLeft="@dimen/margin10"
+                android:layout_marginRight="@dimen/margin10"
+                android:layout_marginTop="@dimen/margin20"
+                android:gravity="center"
+                android:layout_gravity="center">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Company Name"
+                    android:textSize="@dimen/headingTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black"/>
+
+                <TextView
+                    android:id="@+id/tvCompanyName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Trueweb Pro Limited"
+                    android:textSize="@dimen/baseTextSize"
+                    android:fontFamily="@font/roboto_medium"
+                    android:layout_marginTop="5sp"
+                    android:textColor="@color/colorPrimaryDark"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/companyAddressLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginLeft="@dimen/margin10"
+                android:layout_marginRight="@dimen/margin10"
+                android:layout_marginTop="@dimen/margin20"
+                android:gravity="center"
+                android:layout_gravity="center">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Company Address"
+                    android:textSize="@dimen/headingTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black"/>
+
+                <TextView
+                    android:id="@+id/tvCompanyAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="6, Park Lane, Manchester, M45 7PB"
+                    android:textSize="@dimen/baseTextSize"
+                    android:fontFamily="@font/roboto_medium"
+                    android:layout_marginTop="5sp"
+                    android:textColor="@color/colorPrimaryDark"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/phoneNumberLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginLeft="@dimen/margin10"
+                android:layout_marginRight="@dimen/margin10"
+                android:layout_marginTop="@dimen/margin20"
+                android:gravity="center"
+                android:layout_gravity="center">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Phone Number"
+                    android:textSize="@dimen/headingTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black"/>
+
+                <TextView
+                    android:id="@+id/tvPhoneNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="07447437071"
+                    android:textSize="@dimen/baseTextSize"
+                    android:fontFamily="@font/roboto_medium"
+                    android:layout_marginTop="5sp"
+                    android:textColor="@color/colorPrimaryDark"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/emailLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginLeft="@dimen/margin10"
+                android:layout_marginRight="@dimen/margin10"
+                android:layout_marginTop="@dimen/margin20"
+                android:gravity="center"
+                android:layout_gravity="center">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Email"
+                    android:textSize="@dimen/headingTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black"/>
+
+                <TextView
+                    android:id="@+id/tvEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="info@truewebpro.co.uk"
+                    android:textSize="@dimen/baseTextSize"
+                    android:fontFamily="@font/roboto_medium"
+                    android:layout_marginTop="5sp"
+                    android:textColor="@color/colorPrimaryDark"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/repDetailLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginLeft="@dimen/margin10"
+                android:layout_marginRight="@dimen/margin10"
+                android:layout_marginTop="@dimen/margin20"
+                android:gravity="center"
+                android:layout_gravity="center">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Rep Code"
+                    android:textSize="@dimen/headingTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black"/>
+
+                <TextView
+                    android:id="@+id/tvRepCode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="BQ345678"
+                    android:textSize="@dimen/baseTextSize"
+                    android:fontFamily="@font/roboto_medium"
+                    android:layout_marginTop="5sp"
+                    android:textColor="@color/colorPrimaryDark"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/editButton"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height40"
+                android:text="Edit Profile"
+                android:background="@drawable/border_solid_secondary"
+                android:textColor="@color/white"
+                android:textSize="@dimen/buttonTextSize"
+                android:gravity="center"
+                android:layout_marginLeft="16sp"
+                android:layout_marginRight="16sp"
+                android:fontFamily="@font/roboto_bold"
+                app:layout_constraintTop_toBottomOf="@id/passwordInputLayout"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                android:layout_marginTop="16sp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

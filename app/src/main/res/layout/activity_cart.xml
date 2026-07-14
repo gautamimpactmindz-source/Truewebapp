@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.component.main.cart.CartActivity">
+
+    <!-- Header -->
+    <RelativeLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height60"
+        android:gravity="center_vertical"
+        android:background="@color/white"
+        android:elevation="@dimen/elevation10"
+        android:padding="@dimen/margin5"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:id="@+id/backLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="@dimen/imageWidth24"
+                android:layout_height="@dimen/imageHeight24"
+                android:src="@drawable/ic_back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margin5"
+                android:fontFamily="@font/roboto_bold"
+                android:text="Back"
+                android:textSize="@dimen/headingTextSize"
+                android:textColor="@color/colorPrimaryDark"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cart"
+            android:layout_centerInParent="true"
+            android:textColor="@color/colorPrimaryDark"
+            android:textSize="@dimen/mainHeadingTextSize"
+            android:fontFamily="@font/roboto_bold"
+            android:gravity="center"
+            android:layout_marginStart="@dimen/margin8"/>
+    </RelativeLayout>
+
+    <ImageView
+        android:visibility="gone"
+        android:id="@+id/bannerImage"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/height120"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_banner"
+        android:layout_marginTop="@dimen/margin10"
+        app:layout_constraintTop_toBottomOf="@id/headerLayout"/>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/cartListRecycler"
+        android:layout_width="match_parent"
+        android:layout_height="0sp"
+        android:visibility="gone"
+        android:nestedScrollingEnabled="false"
+        app:layout_constraintTop_toBottomOf="@id/bannerImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toTopOf="@+id/linearCartDetail"/>
+
+    <ImageView
+        android:id="@+id/imageCart"
+        android:layout_width="50sp"
+        android:layout_height="50sp"
+        android:src="@drawable/ic_shopping_bag"
+        app:layout_constraintTop_toBottomOf="@id/bannerImage"
+        app:layout_constraintBottom_toTopOf="@id/linearCartDetail"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    </ImageView>
+
+    <TextView
+        android:id="@+id/textEmptyCart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="You don't have any items in your cart."
+        android:textSize="16sp"
+        android:textColor="@color/black"
+        android:fontFamily="@font/roboto_bold"
+        app:layout_constraintTop_toBottomOf="@id/imageCart"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp"/>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/linearCartDetail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardElevation="20sp"
+        android:orientation="vertical"
+        app:contentPadding="@dimen/padding16"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/textItems"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="5 Units"
+                    android:textSize="@dimen/buttonTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black" />
+
+                <View
+                    android:layout_width="@dimen/width2"
+                    android:layout_height="match_parent"
+                    android:background="@color/black"
+                    android:layout_marginStart="@dimen/margin5"
+                    android:layout_marginEnd="@dimen/margin5" />
+
+                <TextView
+                    android:id="@+id/textSKU"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1 SKUs"
+                    android:textSize="@dimen/buttonTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black" />
+
+                <View
+                    android:layout_width="@dimen/width2"
+                    android:layout_height="match_parent"
+                    android:background="@color/black"
+                    android:layout_marginStart="@dimen/margin5"
+                    android:layout_marginEnd="@dimen/margin5" />
+
+                <TextView
+                    android:id="@+id/textTotal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="£0.00"
+                    android:textSize="@dimen/buttonTextSize"
+                    android:fontFamily="@font/roboto_bold"
+                    android:textColor="@color/black" />
+
+                <View
+                    android:layout_width="@dimen/width2"
+                    android:layout_height="match_parent"
+                    android:background="@color/black"
+                    android:layout_marginStart="@dimen/margin5"
+                    android:layout_marginEnd="@dimen/margin5" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="@dimen/imageWidth15"
+                        android:layout_height="@dimen/imageHeight15"
+                        android:src="@drawable/ic_wallet" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/margin5"
+                        android:text="£0.00"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:textSize="@dimen/buttonTextSize"
+                        android:fontFamily="@font/roboto_bold" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textDelivery"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin10"
+                android:gravity="center"
+                android:text="Spend £225.75 more for FREE delivery"
+                android:textColor="@color/lightGrey"
+                android:textSize="@dimen/buttonTextSize"
+                android:fontFamily="@font/roboto_bold" />
+
+            <LinearLayout
+                android:id="@+id/checkoutLayout"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/height40"
+                android:layout_gravity="center"
+                android:layout_marginLeft="@dimen/margin10"
+                android:layout_marginTop="@dimen/margin10"
+                android:layout_marginRight="@dimen/margin10"
+                android:background="@drawable/border_solid_secondary"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Checkout"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/buttonTextSize"
+                    android:fontFamily="@font/roboto_bold" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
